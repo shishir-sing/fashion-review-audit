@@ -1,0 +1,8 @@
+store,k_fit,n,fit_share,ci_low,ci_high,small_n_flag
+GRACE KARIN,17,22,0.7727,0.5656,0.8988,True
+SweatyRocks,14,22,0.6364,0.4295,0.8027,True
+SheIn,13,26,0.5,0.3206,0.6794,True
+NELEUS,15,31,0.4839,0.3197,0.6516,False
+Romwe,13,27,0.4815,0.3074,0.6601,True
+Floerns,11,23,0.4783,0.2924,0.6704,True
+Verdusa,10,26,0.3846,0.2243,0.5747,True
