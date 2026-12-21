@@ -1,0 +1,7 @@
+,pred_fit_sizing,pred_quality_durability,pred_not_as_described,pred_delivery_packaging,pred_price_value,pred_other
+human_fit_sizing,22,3,0,0,0,0
+human_quality_durability,3,31,1,1,0,0
+human_not_as_described,4,3,12,2,0,2
+human_delivery_packaging,0,0,0,2,0,0
+human_price_value,0,5,0,0,0,0
+human_other,1,5,1,1,0,1

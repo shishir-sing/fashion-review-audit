@@ -1,0 +1,13 @@
+verified,theme,k,n,share,ci_low,ci_high
+True,quality_durability,2094,5176.0,0.4046,0.3913,0.418
+True,fit_sizing,1833,5176.0,0.3541,0.3412,0.3673
+True,not_as_described,649,5176.0,0.1254,0.1166,0.1347
+True,delivery_packaging,344,5176.0,0.0665,0.06,0.0736
+True,other,180,5176.0,0.0348,0.0301,0.0401
+True,price_value,76,5176.0,0.0147,0.0117,0.0183
+False,quality_durability,165,394.0,0.4188,0.3711,0.4681
+False,fit_sizing,126,394.0,0.3198,0.2757,0.3674
+False,not_as_described,47,394.0,0.1193,0.0909,0.155
+False,delivery_packaging,34,394.0,0.0863,0.0624,0.1182
+False,other,14,394.0,0.0355,0.0213,0.0588
+False,price_value,8,394.0,0.0203,0.0103,0.0395
