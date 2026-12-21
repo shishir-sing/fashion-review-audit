@@ -1,0 +1,7 @@
+theme,val_predictions,raw_share,as_labeled_share,as_labeled_low_95,as_labeled_high_95,posthoc_adjudicated_single_adjudicator_share,posthoc_adjudicated_single_adjudicator_low_95,posthoc_adjudicated_single_adjudicator_high_95,evidence_flag
+quality_durability,47,0.4056,0.3229,0.2511,0.3979,0.4006,0.3387,0.4655,
+fit_sizing,30,0.3517,0.2838,0.2198,0.3466,0.2838,0.2191,0.346,
+not_as_described,14,0.125,0.2257,0.1588,0.2941,0.2257,0.1595,0.2942,
+delivery_packaging,6,0.0679,0.0226,0.0,0.0543,0.0226,0.0,0.0543,thin evidence (6 predictions)
+other,3,0.0348,0.0867,0.0361,0.1483,0.0436,0.0083,0.0923,thin evidence (3 predictions)
+price_value,0,0.0151,0.0582,0.0243,0.0976,0.0237,0.0151,0.0434,thin evidence (0 predictions); 0 predictions: diagonal fallback = 1

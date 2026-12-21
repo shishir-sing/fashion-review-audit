@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-1. **Product Finding (Exploratory, $n = 5,570$):** Raw tagger counts place **Quality & Durability (40.6%)** and **Fit & Sizing (35.2%)** at **75.7%** of 1–2★ Amazon Fashion reviews, with **Not as Described (12.5%)** bringing the top three to **88.2%**. Propagating the validation confusion matrix into plausible ranges shifts the estimate toward **Quality & Durability (32.3%, 95% plausible `25.1%–39.8%`)**, **Fit & Sizing (28.4%, `22.0%–34.7%`)**, and **Not as Described (22.6%, `15.9%–29.4%`)**. Across 2014–2023 there is **no detectable shift** in the yearly mix, and verified vs. unverified purchases show overlapping intervals (though with only 394 unverified reviews, differences of several percentage points cannot be ruled out).
+1. **Product Finding (Exploratory, $n = 5,570$):** Fit & Sizing and Quality & Durability are the two largest themes (fit roughly 28% to 35%, quality roughly 32% to 41% depending on how misclassification is handled); their order is uncertain. Not as Described is likely understated by raw counts (12.5% raw, about 23% adjusted). Across 2014–2023 there is **no detectable shift** in the yearly mix, and verified vs. unverified purchases show overlapping intervals (though with only 394 unverified reviews, differences of several percentage points cannot be ruled out).
 2. **AI Reliability Finding (Blind Validation, $n = 100$):** **Do not trust an LLM tagger based on self-consistency.** Two differently worded prompts on `gemini-3.5-flash-lite` agreed **93.0%** of the time ($\kappa = 0.896$) on the validation set—yet agreed with a blind single-human labeler only **68.0%** of the time ($\kappa = 0.555$, 95% Wilson CI `[58.3%, 76.3%]`, Macro-F1 `0.477`).
 3. **Why Accuracy Hit 68% (32-Error Post-Hoc Audit):** The 68.0% headline partly measures human rubric noise. A post-hoc audit found that **9 of the 32 misses** came from my own blind labels disagreeing with `CRITERIA.md` (4 of 5 `price_value` labels and 5 of 9 `other` labels where the model predicted `quality_durability`). Under post-hoc single-adjudicator correction, accuracy would be ~77% (kept out of the headline because it is post-hoc), narrowing the self-consistency gap from **+25 pp** to **~16 pp**. The core lesson still holds, but the gap is softer than the raw headline implies.
 4. **Operational Verdict:** Before using LLM review tagging for product decisions, **(a) add a second blind human labeler** to measure human-vs-human $\kappa$, **(b) switch to a multi-label schema**, and **(c) route dual-prompt disagreements to human review** (when Prompt A $\neq$ Prompt B, accuracy drops from **72.0%** to **14.3%**, $p = 0.0041$).
@@ -72,18 +72,20 @@ Taxonomy definitions (`CRITERIA.md`) and 7 DuckDB SQL queries (`analysis.sql`) w
 
 ### Overall Complaint Mix & Misclassification-Adjusted Plausible Ranges (`analysis`, $n = 5,570$)
 
-Raw tagger counts inherit the validation confusion matrix. The right-hand columns propagate `results/stage4_confusion_matrix.csv` via 20,000 nonparametric bootstrap resamples of the $n = 100$ validation set (`results/stage5_misclassification_adjusted.csv`):
+Raw tagger counts inherit the validation confusion matrix. The right-hand columns propagate `results/stage4_confusion_matrix.csv` via 20,000 nonparametric bootstrap resamples of the $n = 100$ validation set (`results/stage5_adjusted_three_way.csv`):
 
-| Theme | Raw Prompt A ($k$) | Raw Share (95% Wilson CI) | Prompt B Share | Confusion-Adjusted Share | 95% Plausible Range |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `quality_durability` | 2,259 | **40.6%** `[39.3%, 41.9%]` | 41.7% | **32.3%** | `[25.1%, 39.8%]` |
-| `fit_sizing` | 1,959 | **35.2%** `[33.9%, 36.4%]` | 32.8% | **28.4%** | `[22.0%, 34.7%]` |
-| `not_as_described` | 696 | **12.5%** `[11.7%, 13.4%]` | 14.2% | **22.6%** | `[15.9%, 29.4%]` |
-| `delivery_packaging` | 378 | **6.8%** `[6.2%, 7.5%]` | 7.2% | **2.3%** | `[0.0%, 5.4%]` |
-| `other` | 194 | **3.5%** `[3.0%, 4.0%]` | 2.8% | **8.7%** | `[3.6%, 14.8%]` |
-| `price_value` | 84 | **1.5%** `[1.2%, 1.9%]` | 1.3% | **5.8%** | `[2.4%, 9.8%]` |
+| Theme | Raw (%) | As-Labeled Adjusted [95% Range] | Post-Hoc Adjudicated, Single Adjudicator [95% Range] | Evidence Note |
+| :--- | :---: | :---: | :---: | :--- |
+| `quality_durability` | 40.6% | 32.3% [25.1%, 39.8%] | 40.1% [33.9%, 46.6%] | |
+| `fit_sizing` | 35.2% | 28.4% [22.0%, 34.7%] | 28.4% [21.9%, 34.6%] | |
+| `not_as_described` | 12.5% | 22.6% [15.9%, 29.4%] | 22.6% [16.0%, 29.4%] | |
+| `delivery_packaging` | 6.8% | 2.3% [0.0%, 5.4%] | 2.3% [0.0%, 5.4%] | thin evidence (6 predictions) |
+| `other` | 3.5% | 8.7% [3.6%, 14.8%] | 4.4% [0.8%, 9.2%] | thin evidence (3 predictions) |
+| `price_value` | 1.5% | 5.8% [2.4%, 9.8%] | 2.4% [1.5%, 4.3%] | thin evidence (0 predictions); 0 predictions: diagonal fallback = 1 |
 
-*Note:* The confusion-adjusted ranges reflect the locked blind human labels (including the 9 rubric-drift cases), so they represent an upper bound on how much misclassification shifts raw shares—most notably showing that `not_as_described` is likely understated by raw Prompt A counts.
+Ranges propagate tagger error from a 100-review validation set. Delivery, price and other rest on 6, 0 and 3 predictions, so treat them as sensitivity checks, not estimates. For price_value the method assumes a never-predicted class was predicted correctly.
+
+*Note:* The as-labeled adjusted ranges reflect the locked blind human labels (including the 9 rubric-drift cases), so they represent an upper bound on how much misclassification shifts raw shares—most notably showing that `not_as_described` is likely understated by raw Prompt A counts.
 
 ### Yearly Mix & Verified-Purchase Cut
 
