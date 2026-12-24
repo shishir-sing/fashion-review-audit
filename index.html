@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Fashion 1–2★ Review Audit — PM Decision Memo | Shishir Singh</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bold Editorial Typography: Plus Jakarta Sans (500-800) & JetBrains Mono (500-700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            navyHero: '#0F2942',
+            ink: '#0F172A',
+            inkSub: '#334155',
+            brandNavy: '#25527A',
+            brandGreen: '#2E8555',
+            brandAmber: '#D97706',
+            brandSlate: '#64748B',
+            brandSteel: '#94A3B8',
+            brandCrimson: '#C82829',
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)',
+            elevated: '0 10px 25px -5px rgba(15, 41, 66, 0.10), 0 4px 10px -6px rgba(15, 41, 66, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Guarantee zero clipping beneath sticky 60px nav bar */
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    /* Clean horizontal scrollbars */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: #0F2942;
+      background-color: #E2E8F0;
+      font-weight: 700;
+    }
+
+    /* Floating SVG Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      z-index: 1100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      max-width: 300px;
+    }
+
+    .svg-interactive {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .svg-interactive:hover {
+      opacity: 0.84;
+    }
+
+    /* Accordion chevron rotation */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-100 selection:text-slate-900">
+
+  <!-- Global Floating Tooltip -->
+  <div id="chart-tooltip" role="tooltip"></div>
+
+  <!-- ======================================================================= -->
+  <!-- HERO BANNER (#0F2942) — PHASE 1 AUDIENCE & DECISION FRAMING             -->
+  <!-- ======================================================================= -->
+  <header class="bg-[#0F2942] text-white border-b border-slate-800 pb-9 sm:pb-11">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+      <!-- Top Eyebrow & Repo Stamp -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          PRODUCT MANAGEMENT CASE STUDY &bull; AI RELIABILITY AUDIT
+        </div>
+        <div class="num text-xs font-semibold text-slate-300">
+          December 2026 &bull; fashion-review-audit
+        </div>
+      </div>
+
+      <!-- Explicit Audience & Decision Callout Banner -->
+      <div class="mb-5 bg-white/10 border-l-4 border-l-emerald-400 border border-white/15 rounded-lg px-4 py-3 flex flex-wrap items-center gap-2.5">
+        <span class="num text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+          Audience &amp; Decision
+        </span>
+        <span class="text-sm sm:text-base font-extrabold text-white tracking-tight">
+          For a catalog PM at a marketplace deciding what to fix first.
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.14] max-w-4xl">
+        Why Fashion Buyers Give 1–2 Stars — and Can an LLM Be Trusted to Read the Reasons?
+      </h1>
+
+      <p class="mt-3 text-sm sm:text-base font-medium text-slate-300 max-w-3xl leading-relaxed">
+        Turning a <span class="num font-bold text-emerald-200">5,570</span>-review Amazon Fashion audit (<code class="num text-sky-200">gemini-3.5-flash-lite</code>) into a Q1 Product Detail Page (PDP) bet, a controlled A/B experiment spec, and a shadow-mode AI triage pilot.
+      </p>
+
+      <!-- Metadata Strip -->
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="num px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-white">
+          Author: Shishir Singh
+        </span>
+        <span class="num px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-slate-200">
+          Date: December 2026
+        </span>
+        <span class="num px-3 py-1.5 rounded-md bg-white/10 border border-white/15 text-emerald-200">
+          Data: Amazon Reviews 2023 — Fashion (McAuley Lab; Hou et al., 2024)
+        </span>
+        <span class="num px-3 py-1.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-200">
+          Status: Exploratory / Unvalidated Tagger
+        </span>
+      </div>
+
+      <!-- 4 KPI Pills -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+          <div class="num text-2xl font-extrabold text-white">5,570</div>
+          <div class="text-xs font-bold text-emerald-200 mt-0.5">Leak-Free 1–2★ Reviews</div>
+          <div class="num text-[11px] text-slate-300 mt-1">analysis split, seed=42</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+          <div class="num text-2xl font-extrabold text-amber-300">23–32%</div>
+          <div class="text-xs font-bold text-white mt-0.5">Tagger Error Range</div>
+          <div class="num text-[11px] text-slate-300 mt-1">68.0% blind (&kappa;=0.555); ~77% post-hoc</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+          <div class="num text-2xl font-extrabold text-emerald-300">48–51%</div>
+          <div class="text-xs font-bold text-white mt-0.5">Est. Q1 PDP Wedge</div>
+          <div class="num text-[11px] text-slate-300 mt-1">fit + mismatch (47.7% raw, 51.0% adj.)</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-4">
+          <div class="num text-2xl font-extrabold text-sky-300">9.9%</div>
+          <div class="text-xs font-bold text-white mt-0.5">Disputed Triage Slice</div>
+          <div class="num text-[11px] text-slate-300 mt-1">85.7% prec, 18.8% rec (551/5,570)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar (height: 60px, z-50) -->
+  <nav aria-label="Case study sections" class="sticky top-0 z-50 h-[60px] flex items-center bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-1.5 overflow-x-auto py-2 table-scroll">
+        <a href="#decisions" class="nav-link active px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Decisions</a>
+        <a href="#product-bet" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Product Bet</a>
+        <a href="#scope-cuts" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Scope Cuts</a>
+        <a href="#pdp-mockup" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">PDP Mockup</a>
+        <a href="#ship-and-ab" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Ship &amp; A/B</a>
+        <a href="#evidence" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Evidence &amp; Charts</a>
+        <a href="#ai-triage" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">AI Triage</a>
+        <a href="#appendix" class="nav-link px-3 py-1.5 rounded-md text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap transition-colors">Audit Appendix</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-10 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1 (#decisions): EXECUTIVE PM DECISION MATRIX                  -->
+    <!-- ===================================================================== -->
+    <section id="decisions" class="space-y-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">Section 01 &middot; Executive Summary</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          Executive PM Decision Matrix
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Card 1: HOLD -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-elevated border-t-4 border-t-[#C82829] flex flex-col justify-between overflow-visible">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-[#C82829] text-[11px] font-extrabold uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#C82829]"></span> HOLD
+              </span>
+              <span class="num text-xs font-bold text-slate-500">Risk: High</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Automated Seller Enforcement</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Do <strong class="font-bold text-slate-900">not</strong> use single-prompt LLM tagging for seller strikes or delistings. A <span class="num font-bold text-[#C82829]">23–32%</span> error range (<span class="num font-bold text-slate-900">68.0%</span> locked blind accuracy, <span class="num">&kappa; = 0.555</span>; <span class="num">~77%</span> post-hoc) creates unacceptable false-positive enforcement risk.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-600">
+            Gate: Add 2nd blind rater + multi-label schema
+          </div>
+        </div>
+
+        <!-- Card 2: PILOT: SHADOW MODE -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-elevated border-t-4 border-t-[#2E8555] flex flex-col justify-between overflow-visible">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-[#2E8555] text-[11px] font-extrabold uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#2E8555]"></span> PILOT: SHADOW MODE
+              </span>
+              <span class="num text-xs font-bold text-[#2E8555]">Ops Lever</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Human-in-the-Loop Triage</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Run dual-prompt disagreement routing (<code class="num text-[11px]">theme_a &ne; theme_b</code>, <span class="num font-bold">~9.9%</span> or <span class="num font-bold">551/5,570</span> reviews) in <strong class="font-bold text-slate-900">shadow mode</strong> first. Accuracy drops from <span class="num font-bold">72.0%</span> to <span class="num font-bold text-[#C82829]">14.3%</span> (<span class="num">p = 0.0041</span>) when prompts disagree: <span class="num font-bold text-[#2E8555]">85.7% precision (6/7)</span>, but <span class="num font-bold text-[#D97706]">18.8% recall (6/32)</span> — <span class="num font-bold text-slate-900">81.2% of errors (26/32)</span> occur silently when both prompts agree.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-600">
+            Owner: VoC Ops + AI Eval Eng
+          </div>
+        </div>
+
+        <!-- Card 3: INVESTIGATE -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-elevated border-t-4 border-t-[#D97706] flex flex-col justify-between overflow-visible">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[#D97706] text-[11px] font-extrabold uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span> INVESTIGATE
+              </span>
+              <span class="num text-xs font-bold text-[#D97706]">Q1 PDP Bet</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Fit &amp; Listing Accuracy</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Target <code class="num text-[11px]">fit_sizing</code> (<span class="num font-bold">~28–35%</span>) and <code class="num text-[11px]">not_as_described</code> (<strong class="font-bold text-slate-900">likely understated</strong>: <span class="num">12.5%</span> raw, <span class="num font-bold text-[#D97706]">~22.6%</span> adjusted) — combined <strong class="font-bold text-slate-900">estimated share <span class="num">48–51%</span></strong> (<span class="num">47.7%</span> raw, <span class="num">51.0%</span> adjusted) — with garment measurement tables, verified-buyer fit sliders, and unretouched buyer photo checks.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-600">
+            Gate: Controlled A/B test tied to return logs
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2 (#product-bet): Q1 PRODUCT BET, TRADE-OFFS & ARCHETYPES     -->
+    <!-- ===================================================================== -->
+    <section id="product-bet" class="space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">Section 02 &middot; Strategy &amp; Customer Empathy</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          Q1 Product Bet, Trade-Offs &amp; User Failure Archetypes
+        </h2>
+        <p class="text-sm font-medium text-slate-600 mt-1">
+          Core Product Finding: Fit &amp; Sizing and Quality &amp; Durability are the two largest themes (fit roughly <span class="num font-bold">28%–35%</span>, quality roughly <span class="num font-bold">32%–41%</span> depending on how misclassification is handled); their exact order is uncertain. <code class="num text-xs">not_as_described</code> is <strong class="font-bold text-slate-900">likely understated</strong> by raw counts (<span class="num">12.5%</span> raw, <span class="num font-bold">~22.6%</span> adjusted), bringing the addressable Q1 PDP wedge to an <strong class="font-bold text-slate-900">estimated share of <span class="num">48–51%</span></strong>.
+        </p>
+      </div>
+
+      <!-- Two-Column Prioritization Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-card border-l-4 border-l-[#2E8555]">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#2E8555] mb-2">
+            Prioritization Rationale
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Why Deprioritize Quality &amp; Durability in Q1</h3>
+          <p class="mt-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+            Even though <code class="num text-xs font-bold">quality_durability</code> is a top-two complaint bucket (<span class="num font-bold text-slate-900">~32%–41%</span>), fixing stitching, fabric durability, and vendor manufacturing defects is a slow, high-friction <strong class="font-bold text-slate-900">supply-chain and seller-QA problem</strong>. By contrast, <code class="num text-xs font-bold">fit_sizing</code> and <code class="num text-xs font-bold">not_as_described</code> (<span class="num font-bold text-[#2E8555]">estimated share 48–51%</span>) are <strong class="font-bold text-slate-900">Product Detail Page (PDP) surface problems</strong> a catalog PM can directly move in one quarter.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-card border-l-4 border-l-[#D97706]">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#D97706] mb-2">
+            Explicit Trade-Off &amp; Seller Friction Risk
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900">Seller Onboarding Friction vs. Catalog Breadth</h3>
+          <p class="mt-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+            Mandatory garment-level measurement tables and stricter photo verification <strong class="font-bold text-slate-900">add seller onboarding friction</strong> and risk reducing catalog breadth if applied blindly across all sellers. Mitigation: target high-complaint apparel cohorts first and gate rollout behind strict conversion and seller listing-completion guardrails.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Synthesized User Failure Archetypes -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800">
+            Synthesized User Failure Archetypes (Stage 2 Blind Discovery, n = 300)
+          </h3>
+          <span class="num text-xs font-semibold text-slate-500">Zero verbatim review text</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#2E8555]">fit_sizing</span>
+              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 text-[#2E8555]">~28–35%</span>
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">1. The Sizing Lottery</h4>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Structured apparel running 1–2 sizes off generic S/M/L labels with no flat-lay garment specs or verified-buyer fit consensus, forcing guesswork or bracket-buying to return.
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#D97706]">not_as_described</span>
+              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-amber-50 text-[#D97706]">likely understated</span>
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">2. The Listing Mismatch</h4>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Fabric sheen, thickness, color, or cut arriving noticeably different from retouched studio photos (<span class="num">12.5%</span> raw vs. <span class="num font-bold">~22.6%</span> adjusted — likely understated by raw counts).
+            </p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">quality_durability</span>
+              <span class="num text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-[#25527A]">Stage 2 n=300</span>
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">3. Fabric vs. Accessory Split</h4>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Stage 2 clustering split quality into breakage/wear (<span class="num font-bold">59</span>), cheap material (<span class="num font-bold">47</span>), and accessory functional defects like clasps, lenses, and watches (<span class="num font-bold">39</span>)—requiring separate seller QA tracks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3 (#scope-cuts): WHAT I CHOSE NOT TO DO (PHASE 2)             -->
+    <!-- ===================================================================== -->
+    <section id="scope-cuts" class="space-y-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#C82829]">Section 03 &middot; Explicit Scope Cuts &amp; Non-Goals</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          What I Chose Not to Do
+        </h2>
+        <p class="text-sm font-medium text-slate-600 mt-1">
+          Clear product prioritization requires naming what the evidence does <strong class="font-bold text-slate-900">not</strong> support shipping.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Non-Goal 1 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card border-t-4 border-t-[#C82829] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-[#C82829] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              &times; NOT DOING
+            </span>
+            <h3 class="text-base font-extrabold text-slate-900">No Seller Enforcement from the Tagger</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              With a <span class="num font-bold text-[#C82829]">23–32%</span> error range (<span class="num font-bold">68.0%</span> locked blind accuracy, <span class="num">&kappa; = 0.555</span>) and <span class="num font-bold">81.2%</span> of errors occurring silently when prompts agree, automated strikes or delistings would generate unacceptable false-positive seller harm.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-500">
+            Revisit only after 2nd blind rater + multi-label schema
+          </div>
+        </div>
+
+        <!-- Non-Goal 2 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card border-t-4 border-t-[#C82829] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-[#C82829] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              &times; NOT DOING
+            </span>
+            <h3 class="text-base font-extrabold text-slate-900">No Store-Level Targeting from Post-Hoc Lead</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Although 7 fast-fashion stores (e.g., GRACE KARIN <span class="num font-bold">77.3%</span>, SweatyRocks <span class="num font-bold">63.6%</span>) appear above the <span class="num font-bold">35.2%</span> category average, <span class="num font-bold text-[#C82829]">6 of 7 have n &lt; 30</span> with wide overlapping 95% Wilson CIs. Treated strictly as an exploratory lead, not a targeting rule.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-500">
+            Verify on larger internal order/return volume first
+          </div>
+        </div>
+
+        <!-- Non-Goal 3 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card border-t-4 border-t-[#D97706] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-[#D97706] text-[11px] font-extrabold uppercase tracking-wider mb-3">
+              &times; DEPRIORITIZED IN Q1
+            </span>
+            <h3 class="text-base font-extrabold text-slate-900">No Q1 Supply-Chain Overhaul for Quality</h3>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+              Despite <code class="num text-[11px] font-bold">quality_durability</code> being a top-two bucket (<span class="num font-bold">~32–41%</span>), manufacturing and vendor QA require slow, high-friction supply-chain interventions. Q1 focuses on high-leverage PDP surfaces first, while managing seller onboarding friction as a trade-off.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 num text-[11px] font-bold text-slate-500">
+            Route to Seller QA (split fabric vs. accessory tracks)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4 (#pdp-mockup): INTERACTIVE BEFORE vs. AFTER PDP WIREFRAME   -->
+    <!-- ===================================================================== -->
+    <section id="pdp-mockup" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#2E8555]">Section 04 &middot; Product Surface Solution</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+            Proposed Q1 Product Surface: Interactive Before vs. After PDP Wireframe
+          </h2>
+          <p class="text-sm font-medium text-slate-600 mt-1">
+            Toggle Before/After, click sizes (<span class="num font-bold">S / M / L / XL</span>), switch <span class="num font-bold">in / cm</span>, and inspect unretouched buyer photos.
+          </p>
+        </div>
+
+        <!-- Segmented Toggle -->
+        <div class="inline-flex gap-1.5 bg-slate-200/80 p-1.5 rounded-lg self-start sm:self-auto" role="group" aria-label="PDP wireframe state">
+          <button type="button" data-pdp="after" class="pdp-mode-btn px-3.5 py-2 text-xs font-extrabold rounded-md transition-colors bg-[#0F2942] text-white shadow-sm">
+            After: Q1 Proposed PDP
+          </button>
+          <button type="button" data-pdp="before" class="pdp-mode-btn px-3.5 py-2 text-xs font-extrabold rounded-md transition-colors text-slate-700 hover:bg-white/70">
+            Before: Current PDP
+          </button>
+        </div>
+      </div>
+
+      <!-- PROMINENT ILLUSTRATIVE DISCLOSURE BANNER -->
+      <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 shadow-sm">
+        <span class="num shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-200/80 border border-amber-400 text-amber-950 text-[11px] font-extrabold uppercase tracking-wider self-start">
+          ILLUSTRATIVE MOCKUP &mdash; PLACEHOLDER VALUES
+        </span>
+        <p class="text-xs font-medium text-amber-950 leading-relaxed">
+          All product figures shown below (<span class="num font-bold">$38.99</span> price, <span class="num font-bold">184</span> reviews, <span class="num font-bold">n=142</span> fit responses, <span class="num font-bold">68%</span> consensus, and flat-lay garment measurements) are illustrative placeholder values to demonstrate the proposed UI surface — not measured metrics from the Amazon Fashion dataset.
+        </p>
+      </div>
+
+      <!-- E-Commerce Browser Wireframe -->
+      <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-elevated">
+        <!-- Browser Chrome -->
+        <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span class="num text-[11px] font-semibold text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded ml-2">
+              marketplace.com/dp/ILLUSTRATIVE-WRAP-DRESS
+            </span>
+          </div>
+          <span id="pdp-state-badge" class="num text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-50 text-[#2E8555] border border-emerald-200">
+            After: Q1 Proposed PDP (Illustrative)
+          </span>
+        </div>
+
+        <!-- ==================== BEFORE VIEW ==================== -->
+        <div id="pdp-before-view" class="hidden p-5 sm:p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center min-h-[290px] relative">
+                <span class="num text-[10px] font-bold uppercase tracking-wider text-slate-400 absolute top-3 left-3">Retouched Studio Photo Only</span>
+                <svg viewBox="0 0 160 210" class="w-36 h-48" aria-label="Studio garment wireframe">
+                  <path d="M58 24 L102 24 L112 58 L98 84 L126 186 L34 186 L62 84 L48 58 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M68 24 L80 54 L92 24" fill="none" stroke="#64748B" stroke-width="2" />
+                  <line x1="62" y1="84" x2="98" y2="84" stroke="#64748B" stroke-width="2" />
+                  <line x1="80" y1="84" x2="72" y2="186" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,3" />
+                </svg>
+                <span class="text-xs font-semibold text-slate-400 mt-2">No unretouched buyer photos or fabric close-up</span>
+              </div>
+
+              <div class="bg-red-50 border border-red-200 rounded-lg p-3.5 text-xs font-semibold text-[#C82829] leading-relaxed">
+                <span class="num font-extrabold uppercase mr-1">Gap 1:</span>
+                Studio-only photos hide fabric sheen &amp; drape (drives <code class="num bg-white px-1 rounded">not_as_described</code>, likely understated at ~22.6% adj.).
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-500">Illustrative Example &bull; Women's Structured Apparel</div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Structured Midi Wrap Dress</h3>
+                <div class="flex items-center gap-3 mt-1.5 text-xs font-semibold text-slate-600">
+                  <span class="num font-bold text-amber-600">3.4★</span>
+                  <span class="num">(184 reviews — placeholder)</span>
+                  <span class="text-slate-300">|</span>
+                  <span class="num text-base font-extrabold text-slate-900">$38.99</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Select Size</label>
+                <div class="w-full sm:w-64 px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-between">
+                  <span class="num">Select Size [ S / M / L / XL ]</span>
+                  <span>&#9662;</span>
+                </div>
+              </div>
+
+              <div class="bg-red-50 border border-red-200 rounded-lg p-3.5 text-xs font-semibold text-[#C82829] leading-relaxed">
+                <span class="num font-extrabold uppercase mr-1">Gap 2:</span>
+                Generic brand size chart link only — zero flat-lay chest/waist/hip/length specs (drives <code class="num bg-white px-1 rounded">fit_sizing</code> ~28–35%).
+              </div>
+
+              <div class="bg-slate-50 border border-dashed border-slate-300 rounded-lg p-4 text-xs font-semibold text-slate-400 text-center">
+                [ Missing Verified-Buyer Fit Consensus Module ]
+              </div>
+
+              <div class="bg-red-50 border border-red-200 rounded-lg p-3.5 text-xs font-semibold text-[#C82829] leading-relaxed">
+                <span class="num font-extrabold uppercase mr-1">Gap 3:</span>
+                Zero verified-buyer fit signal before checkout.
+              </div>
+
+              <div class="pt-1">
+                <div class="w-full sm:w-60 text-center py-2.5 px-5 rounded-lg bg-slate-800 text-white text-xs font-extrabold">
+                  Add to Cart (High Return Risk)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== AFTER VIEW (DEFAULT) ==================== -->
+        <div id="pdp-after-view" class="p-5 sm:p-6 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Garment Visual + Verified Badge + Clickable Buyer Photos -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col items-center justify-center relative">
+                <div class="w-full flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-[#2E8555] text-[11px] font-extrabold">
+                    &#10003; Listing Accuracy Verified
+                  </span>
+                  <span class="num text-[10px] font-bold text-slate-500">Placeholder Preview</span>
+                </div>
+
+                <!-- Clean Garment SVG -->
+                <svg viewBox="0 0 180 205" class="w-36 h-44 my-1" aria-label="Verified wrap dress wireframe">
+                  <path id="pdp-dress-fill" d="M68 20 L112 20 L122 54 L108 80 L136 182 L44 182 L72 80 L58 54 Z" fill="#DBEAFE" stroke="#25527A" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M78 20 L90 50 L102 20" fill="none" stroke="#25527A" stroke-width="2" />
+                  <line x1="72" y1="80" x2="108" y2="80" stroke="#25527A" stroke-width="2" />
+                  <line x1="50" y1="54" x2="130" y2="54" stroke="#2E8555" stroke-width="1.5" stroke-dasharray="3,2" />
+                  <line x1="62" y1="80" x2="118" y2="80" stroke="#2E8555" stroke-width="1.5" stroke-dasharray="3,2" />
+                </svg>
+
+                <!-- Dynamic Buyer Photo Caption -->
+                <div id="pdp-photo-caption" class="w-full mt-2 bg-white border border-slate-200 rounded-lg px-3 py-2 text-[11px] font-bold text-slate-700 text-center">
+                  Daylight Color: True muted slate-blue in natural window light (no studio saturation boost).
+                </div>
+              </div>
+
+              <!-- 3 Clickable Unretouched Buyer Photos -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-extrabold text-slate-800">Unretouched Buyer Photos (Click to Inspect)</span>
+                  <span class="num text-[10px] font-bold text-[#D97706]">not_as_described</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-photo="daylight" class="pdp-photo-btn bg-white border-2 border-[#25527A] rounded-lg p-2 text-center transition-colors">
+                    <div class="h-10 rounded bg-sky-100 border border-sky-200 flex items-center justify-center text-[10px] font-extrabold text-[#25527A]">Daylight</div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Daylight Color</div>
+                  </button>
+                  <button type="button" data-photo="weave" class="pdp-photo-btn bg-white border border-slate-200 rounded-lg p-2 text-center hover:border-slate-400 transition-colors">
+                    <div class="h-10 rounded bg-amber-50 border border-amber-200 flex items-center justify-center text-[10px] font-extrabold text-amber-800">Weave 4x</div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Fabric Weave</div>
+                  </button>
+                  <button type="button" data-photo="drape" class="pdp-photo-btn bg-white border border-slate-200 rounded-lg p-2 text-center hover:border-slate-400 transition-colors">
+                    <div class="h-10 rounded bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[10px] font-extrabold text-[#2E8555]">Size M</div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Real-Body Drape</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Fit Slider + Size Selector + Garment Spec Table -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <div class="text-xs font-bold text-slate-500">Illustrative Example &bull; Women's Structured Apparel</div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Structured Midi Wrap Dress</h3>
+                <div class="flex items-center gap-3 mt-1.5 text-xs font-semibold text-slate-600">
+                  <span class="num font-bold text-amber-600">3.4★</span>
+                  <span class="num">(184 reviews — placeholder)</span>
+                  <span class="text-slate-300">|</span>
+                  <span class="num text-base font-extrabold text-slate-900">$38.99</span>
+                </div>
+              </div>
+
+              <!-- Verified-Buyer Fit Slider -->
+              <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-slate-900">Verified-Buyer Fit Slider</span>
+                  <span class="num text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">Runs Slightly Small &mdash; 68%, n=142 [placeholder]</span>
+                </div>
+                <div class="relative pt-2 pb-1">
+                  <div class="h-2 rounded-full bg-slate-200 w-full relative">
+                    <div class="absolute left-0 top-0 h-2 w-1/3 rounded-l-full bg-[#D97706]/30"></div>
+                    <div class="absolute top-1/2 -translate-y-1/2 left-[24%] -translate-x-1/2 w-4 h-4 rounded-full bg-[#D97706] border-2 border-white shadow"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] font-bold text-slate-600 mt-1.5">
+                    <span class="text-[#D97706]">Runs Small</span>
+                    <span>True to Size</span>
+                    <span>Runs Large</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Size Selector & Garment Measurement Table -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-800">Size:</span>
+                    <div class="inline-flex gap-1.5" role="group" aria-label="Garment size selector">
+                      <button type="button" data-size="S" class="pdp-size-btn num px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors">S</button>
+                      <button type="button" data-size="M" class="pdp-size-btn num px-3 py-1.5 rounded-md border-2 border-[#25527A] bg-[#25527A] text-xs font-bold text-white transition-colors">M</button>
+                      <button type="button" data-size="L" class="pdp-size-btn num px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors">L</button>
+                      <button type="button" data-size="XL" class="pdp-size-btn num px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors">XL</button>
+                    </div>
+                  </div>
+
+                  <!-- Unit Toggle [ in ] [ cm ] -->
+                  <div class="inline-flex items-center bg-slate-200/80 p-0.5 rounded-md" role="group" aria-label="Measurement unit toggle">
+                    <button type="button" data-unit="in" class="pdp-unit-btn num px-3 py-1 rounded text-[11px] font-extrabold bg-white text-slate-900 shadow-sm transition-colors">in</button>
+                    <button type="button" data-unit="cm" class="pdp-unit-btn num px-3 py-1 rounded text-[11px] font-extrabold text-slate-600 hover:text-slate-900 transition-colors">cm</button>
+                  </div>
+                </div>
+
+                <!-- Live Summary Pill -->
+                <div id="pdp-size-summary" class="num text-[11px] font-bold text-[#0F2942] bg-sky-50 border border-sky-200 rounded-md px-3 py-1.5">
+                  Active Size M (placeholder): Chest 36.5 in &bull; Waist 29.0 in &bull; Hip 39.5 in &bull; Length 44.5 in
+                </div>
+
+                <!-- Garment Measurement Table -->
+                <div class="overflow-x-auto table-scroll">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-slate-500 text-[11px]">
+                        <th class="py-1.5 px-2.5 font-extrabold">Size</th>
+                        <th class="py-1.5 px-2.5 font-extrabold">Chest</th>
+                        <th class="py-1.5 px-2.5 font-extrabold">Waist</th>
+                        <th class="py-1.5 px-2.5 font-extrabold">Hip</th>
+                        <th class="py-1.5 px-2.5 font-extrabold">Length</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pdp-size-tbody" class="divide-y divide-slate-200/70 num"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- CTA + Guardrail -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" class="py-2.5 px-6 rounded-lg bg-[#0F2942] hover:bg-[#1a3d5e] text-white text-xs font-extrabold transition-colors">
+                  Add to Cart &mdash; $38.99
+                </button>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#2E8555] text-[11px] font-bold">
+                  &#10003; Guardrail: Zero extra clicks before Add to Cart
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PM Spec Strip -->
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+              <div class="font-extrabold text-slate-900">1. Garment Measurement Table + Unit Toggle</div>
+              <div class="text-slate-600 mt-0.5">Targets <code class="num text-[11px] font-bold text-[#2E8555]">fit_sizing</code> (~28–35%). Guardrail: seller listing completion rate.</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+              <div class="font-extrabold text-slate-900">2. Verified-Buyer Fit Slider</div>
+              <div class="text-slate-600 mt-0.5">Targets <code class="num text-[11px] font-bold text-[#2E8555]">fit_sizing</code> on structured apparel. Guardrail: show only once <span class="num">n &ge; 15</span>.</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+              <div class="font-extrabold text-slate-900">3. Unretouched Buyer Photos + Accuracy Badge</div>
+              <div class="text-slate-600 mt-0.5">Targets <code class="num text-[11px] font-bold text-[#D97706]">not_as_described</code> (likely understated). Guardrail: ATC &le; 1% drop.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5 (#ship-and-ab): WHAT IT WOULD TAKE TO SHIP + A/B SPEC       -->
+    <!-- ===================================================================== -->
+    <section id="ship-and-ab" class="space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">Section 05 &middot; Execution Plan &amp; Experiment Design</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          What It Would Take to Ship &amp; A/B Experiment Spec
+        </h2>
+        <p class="text-sm font-medium text-slate-600 mt-1">
+          Reviews measure expressed dissatisfaction, not return rates. Below is the operational path, ownership, rollback guardrails, and controlled A/B spec required before scaling.
+        </p>
+      </div>
+
+      <!-- Part A: What It Would Take to Ship (2x2 Execution Grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card border-l-4 border-l-[#0F2942]">
+          <div class="num text-[11px] font-extrabold uppercase tracking-wider text-[#25527A]">1. Owner (DRI)</div>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Cross-Functional Pod</h3>
+          <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+            <strong class="font-bold text-slate-900">Catalog PM (DRI)</strong> partnering with PDP Frontend/Backend Engineering (measurement &amp; photo modules), VoC Operations (shadow-mode triage QA), and Analytics / Data Science (return-log join &amp; experiment readout).
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card border-l-4 border-l-[#25527A]">
+          <div class="num text-[11px] font-extrabold uppercase tracking-wider text-[#25527A]">2. Data Needed</div>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Internal Return Logs &amp; Baselines</h3>
+          <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+            Internal <strong class="font-bold text-slate-900">return-reason logs joined to ASIN/orders</strong> (to bridge star ratings to actual return rates), plus baseline ASIN-level Add-to-Cart (ATC) conversion and seller listing completion rates.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card border-l-4 border-l-[#2E8555]">
+          <div class="num text-[11px] font-extrabold uppercase tracking-wider text-[#2E8555]">3. Rough Timeline (1 Quarter / ~12 Weeks)</div>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Phased Rollout Plan</h3>
+          <ul class="mt-2 text-xs sm:text-sm font-medium text-slate-700 space-y-1.5 leading-relaxed">
+            <li><span class="num font-bold text-slate-900">Wks 1–2:</span> Join internal return logs, compute baseline variance, finalize A/B sample size.</li>
+            <li><span class="num font-bold text-slate-900">Wks 3–5:</span> Build PDP measurement/photo modules; launch AI triage in shadow mode on <span class="num">9.9%</span> disputed slice.</li>
+            <li><span class="num font-bold text-slate-900">Wks 6–9:</span> 4-week controlled A/B exposure on top-complaint apparel ASINs.</li>
+            <li><span class="num font-bold text-slate-900">Wks 10–12:</span> 30-day return settlement window &amp; Ship / Iterate / Kill readout.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-card border-l-4 border-l-[#C82829]">
+          <div class="num text-[11px] font-extrabold uppercase tracking-wider text-[#C82829]">4. Rollback Condition</div>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Automated Kill-Switch Criteria</h3>
+          <p class="mt-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+            Immediate rollback if <strong class="font-bold text-slate-900">Add-to-Cart conversion drops &gt; 1.0% relative</strong>, seller listing completion drops past guardrail threshold, or shadow-mode triage precision degrades below expected bounds.
+          </p>
+        </div>
+      </div>
+
+      <!-- Part B: A/B Experiment Spec (PRD Validation Brief) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-card space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            A/B Experiment Spec (Bridging Reviews to Returns)
+          </h3>
+          <span class="num text-[11px] font-bold px-2.5 py-1 rounded bg-sky-50 border border-sky-200 text-[#25527A]">
+            50/50 ASIN-Level Cluster Randomization
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#25527A] mb-1">Hypothesis</div>
+            <p class="text-sm font-medium text-slate-800 leading-relaxed">
+              Surfacing flat-lay garment specs, a verified-buyer fit slider, and 3 unretouched buyer photos on high-complaint apparel PDPs will reduce size- and description-related return rates without hurting Add-to-Cart conversion.
+            </p>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#25527A] mb-1">Target Cohort &amp; Randomization</div>
+            <p class="text-sm font-medium text-slate-800 leading-relaxed">
+              Top-quartile fit/description complaint apparel ASINs (50/50 ASIN-level cluster randomization; 4-week exposure window + 30-day return settlement).
+            </p>
+          </div>
+        </div>
+
+        <!-- Highlighted Sample Size Row (Phase 2) -->
+        <div class="bg-amber-50/80 border border-amber-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+          <span class="num shrink-0 inline-flex items-center px-2.5 py-1 rounded-md bg-amber-200/80 border border-amber-400 text-amber-950 text-[11px] font-extrabold uppercase tracking-wider self-start">
+            Sample Size
+          </span>
+          <p class="text-xs sm:text-sm font-semibold text-amber-950 leading-relaxed">
+            <strong class="font-extrabold">To be sized with real return data</strong> — requires baseline ASIN return rate, cluster-level variance, and minimum detectable effect (MDE) from internal return-reason logs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#2E8555]">North Star Metric</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">Size &amp; Description Return Rate</div>
+            <p class="text-xs font-medium text-slate-700 mt-1 leading-relaxed">
+              Return rate per 1,000 shipped orders tagged size/description mismatch in internal return logs.
+            </p>
+          </div>
+
+          <div class="bg-sky-50/60 border border-sky-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#25527A]">Secondary Metrics</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">1–2★ Fit/Mismatch &amp; Engagement</div>
+            <p class="text-xs font-medium text-slate-700 mt-1 leading-relaxed">
+              1–2★ <code class="num text-[11px]">fit_sizing</code> + <code class="num text-[11px]">not_as_described</code> share; PDP size-table interaction rate; buyer photo carousel CTR.
+            </p>
+          </div>
+
+          <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#D97706]">Guardrail Metrics</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">Conversion &amp; Seller Onboarding</div>
+            <p class="text-xs font-medium text-slate-700 mt-1 leading-relaxed">
+              Add-to-Cart conversion (<span class="num font-bold">&le;1.0%</span> relative drop); checkout conversion; seller listing completion rate &amp; time-to-publish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 6 (#evidence): EVIDENCE & ALL REPOSITORY CHARTS               -->
+    <!-- ===================================================================== -->
+    <section id="evidence" class="space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">Section 06 &middot; Empirical Evidence (Analysis Split, n = 5,570)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+            Evidence &amp; Interactive Charts
+          </h2>
+          <p class="text-sm font-medium text-slate-600 mt-1">
+            All downstream Stage 5 theme shares are reported as <strong class="font-bold text-slate-900">Exploratory / Unvalidated Tagger</strong> (pass/fail thresholds in <code class="num text-xs">CRITERIA.md</code> remained <code class="num text-xs">[TBD]</code>).
+          </p>
+        </div>
+        <span class="num text-[11px] font-bold px-3 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900">
+          Status: Exploratory / Unvalidated Tagger
+        </span>
+      </div>
+
+      <!-- CHART 1: Overall Complaint Breakdown + 3-Way Sensitivity Table -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Chart 1: Complaint Breakdown &amp; 3-Way Sensitivity (n = 5,570)
+            </h3>
+            <p id="breakdown-subtitle" class="text-xs font-medium text-slate-600 mt-0.5">
+              Prompt A primary horizontal bars with 95% Wilson CI whiskers and Prompt B audit diamonds (n = 5,570)
+            </p>
+          </div>
+
+          <div class="inline-flex flex-wrap gap-1 bg-slate-100 p-1 rounded-lg" role="group" aria-label="Complaint breakdown mode">
+            <button type="button" data-mode="raw" class="bd-btn px-3 py-1.5 text-xs font-bold rounded-md bg-[#0F2942] text-white shadow-sm transition-colors">Raw + Prompt B Diamonds</button>
+            <button type="button" data-mode="as_labeled" class="bd-btn px-3 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:bg-white/70 transition-colors">As-Labeled Adjusted</button>
+            <button type="button" data-mode="post_hoc" class="bd-btn px-3 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:bg-white/70 transition-colors">Post-Hoc Adjudicated</button>
+            <button type="button" data-mode="compare" class="bd-btn px-3 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:bg-white/70 transition-colors">Compare All 3 Side-by-Side</button>
+          </div>
+        </div>
+
+        <div id="breakdown-svg" class="w-full overflow-x-auto table-scroll"></div>
+
+        <!-- Exact 6-Row 3-Way Sensitivity Table -->
+        <div class="pt-4 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+              Three-Way Sensitivity Table (<code class="num text-[11px] font-bold">results/stage5_adjusted_three_way.csv</code>)
+            </h4>
+            <span class="num text-[11px] font-semibold text-slate-500">B = 20,000 bootstrap resamples, seed = 42</span>
+          </div>
+
+          <div class="table-scroll overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 text-xs">
+                  <th class="py-2.5 px-3 font-extrabold">Theme</th>
+                  <th class="py-2.5 px-3 font-extrabold text-right">Raw (%)</th>
+                  <th class="py-2.5 px-3 font-extrabold text-right">As-Labeled Adjusted [95% Range]</th>
+                  <th class="py-2.5 px-3 font-extrabold text-right">Post-Hoc Adjudicated, Single Adjudicator [95% Range]</th>
+                  <th class="py-2.5 px-3 font-extrabold">Evidence Note</th>
+                </tr>
+              </thead>
+              <tbody id="three-way-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <p class="text-xs font-medium text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+            Ranges propagate tagger error from a 100-review validation set. Delivery, price and other rest on 6, 0 and 3 predictions, so treat them as sensitivity checks, not estimates. For price_value the method assumes a never-predicted class was predicted correctly.
+          </p>
+        </div>
+      </div>
+
+      <!-- CHART 2: Complaint Mix Over Time (2014–2023) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Chart 2: Complaint Mix Over Time (2014–2023, n &ge; 50/yr, 5,521 reviews)
+            </h3>
+            <p class="text-xs font-medium text-slate-600 mt-0.5">
+              Hover any bar or point to inspect annual sample size and exact theme share (%)
+            </p>
+          </div>
+
+          <div class="inline-flex gap-1 bg-slate-100 p-1 rounded-lg self-start sm:self-auto" role="group" aria-label="Yearly chart type">
+            <button type="button" data-view="bar" class="trend-btn px-3 py-1.5 text-xs font-bold rounded-md bg-[#0F2942] text-white shadow-sm transition-colors">Grouped Bar Chart</button>
+            <button type="button" data-view="line" class="trend-btn px-3 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:bg-white/70 transition-colors">Trend Line Chart</button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#25527A]"></span> Quality &amp; Durability (37.0%–43.5%)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#2E8555]"></span> Fit &amp; Sizing (27.8%–39.6%)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D97706]"></span> Not as Described (8.9%–13.8%)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#64748B]"></span> Delivery &amp; Packaging (5.3%–8.8%)</span>
+        </div>
+
+        <div id="trends-svg" class="w-full overflow-x-auto table-scroll"></div>
+
+        <!-- Baseline Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5 text-xs">
+            <div class="font-extrabold text-slate-900">Verified (<span class="num">n=5,176</span>) vs. Unverified (<span class="num">n=394</span>)</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">
+              Every theme's 95% Wilson CI overlaps (<code class="num">fit_sizing</code>: <span class="num">35.4%</span> vs. <span class="num">32.0%</span>, <span class="num">p=0.17</span>; <code class="num">delivery_packaging</code>: <span class="num">6.7%</span> vs. <span class="num">8.6%</span>, <span class="num">p=0.14</span>).
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5 text-xs">
+            <div class="font-extrabold text-slate-900">1–2★ vs. 4–5★ Baseline (<span class="num">comparison_4_5, n=1,000</span>)</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">
+              1–2★ reviews are <span class="num font-bold text-slate-900">32.1%</span> longer at the median (<span class="num font-bold">103</span> vs. <span class="num font-bold">78</span> chars) with nearly identical verified rates (<span class="num">92.9%</span> vs. <span class="num">93.5%</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHART 3: Exploratory Leads (Price Quartiles & Store-Level Fit Share) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left Panel: Price Quartiles -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">
+              Chart 3A: Price Quartiles (Priced Subset n = 799)
+            </h3>
+            <p class="text-xs font-medium text-slate-600 mt-0.5 mb-4">
+              14.3% price coverage with 95% Wilson CI whiskers (<span class="num font-bold">&chi;&sup2;=8.76, p=0.033</span>)
+            </p>
+            <div id="price-svg" class="w-full"></div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-slate-600 leading-relaxed">
+            <strong class="font-bold text-slate-800">Confounder:</strong> Q4 likely mixes structured apparel vs. Q1–Q2 accessories, and <span class="num font-bold">85.7%</span> of analysis rows lack active 2023 price metadata.
+          </p>
+        </div>
+
+        <!-- Right Panel: Store-Level Fit Share -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">
+              Chart 3B: Store-Level Fit Share (<code class="num text-xs">stage5_store_ci.csv</code>)
+            </h3>
+            <p class="text-xs font-medium text-slate-600 mt-0.5 mb-4">
+              95% Wilson CI whiskers, dashed <span class="num font-bold">35.2%</span> category average, and <span class="num font-bold text-amber-700">n &lt; 30</span> flags
+            </p>
+            <div id="store-svg" class="w-full"></div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-slate-600 leading-relaxed">
+            Post-hoc lead with small samples (<span class="num">n = 22–31</span>; 6 of 7 stores have <span class="num font-bold">n &lt; 30</span>). Validate on a larger sample before any store-level action.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 7 (#ai-triage): AI RELIABILITY AUDIT & SHADOW-MODE TRIAGE     -->
+    <!-- ===================================================================== -->
+    <section id="ai-triage" class="space-y-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#25527A]">Section 07 &middot; AI Eval &amp; Shadow-Mode Triage</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+          AI Reliability Audit &amp; Shadow-Mode Triage (Chart 4)
+        </h2>
+        <div class="mt-2 inline-block bg-sky-50 border border-sky-200 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-bold text-[#0F2942]">
+          Do not trust an LLM tagger based on self-consistency — translate the 23–32% error range into shadow-mode triage and QA unit economics.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Left Panel: Self-Consistency Trap -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-extrabold text-slate-900">The Self-Consistency Trap (Blind n = 100)</h3>
+              <button
+                type="button"
+                id="posthoc-toggle-btn"
+                aria-pressed="false"
+                class="px-2.5 py-1.5 rounded-md text-[11px] font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition-colors"
+              >
+                Overlay Post-Hoc Reference (~77%)
+              </button>
+            </div>
+            <p class="text-xs font-medium text-slate-600 mb-4">
+              Exact agreement / accuracy (%) showing the <span class="num font-bold">23–32%</span> error range
+            </p>
+            <div id="self-consistency-svg" class="w-full"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-slate-700 leading-relaxed">
+            <strong class="font-bold text-slate-900">Self-Consistency Gap:</strong> <span class="num font-bold text-[#C82829]">+25.0 pp</span> raw (<span class="num">93.0%</span> vs. <span class="num">68.0%</span>). Toggle overlays the <span class="num font-bold">~77%</span> post-hoc single-adjudicator check (9 human rubric-drift cases) — kept strictly out of the headline.
+          </div>
+        </div>
+
+        <!-- Right Panel: Prediction Bias -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Prediction Bias: Quality Absorbs Other Themes (n = 100)</h3>
+            <p class="text-xs font-medium text-slate-600 mt-0.5 mb-3">
+              Prompt A Predicted vs. Blind Human counts with delta badges
+            </p>
+            <div class="flex items-center gap-4 text-xs font-bold text-slate-700 mb-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#25527A]"></span> Prompt A Predicted</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#64748B]"></span> Blind Human (n=100)</span>
+            </div>
+            <div id="bias-svg" class="w-full"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-medium text-slate-600 leading-relaxed">
+            <code class="num text-[11px]">quality_durability</code> absorbs <span class="num font-bold text-[#C82829]">+11</span> extra predictions while <code class="num text-[11px]">not_as_described</code> (<span class="num font-bold text-[#C82829]">-9</span>) and <code class="num text-[11px]">price_value</code> (<span class="num font-bold text-[#C82829]">-5</span>) are under-predicted.
+          </div>
+        </div>
+      </div>
+
+      <!-- Shadow-Mode Triage Unit Economics Card -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">Shadow-Mode Triage Unit Economics &amp; Recall Trade-Off</h3>
+          <span class="num text-[11px] font-bold px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-[#2E8555]">PILOT: SHADOW MODE</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Disputed Slice</div>
+            <div class="num text-2xl font-extrabold text-slate-900 mt-1">9.9%</div>
+            <div class="text-xs font-semibold text-slate-600 mt-1"><span class="num font-bold">551 / 5,570</span> reviews routed</div>
+          </div>
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#2E8555]">Triage Precision</div>
+            <div class="num text-2xl font-extrabold text-[#2E8555] mt-1">85.7%</div>
+            <div class="text-xs font-semibold text-slate-700 mt-1"><span class="num font-bold">6 / 7</span> disputed rows were errors</div>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#D97706]">Error Recall</div>
+            <div class="num text-2xl font-extrabold text-[#D97706] mt-1">18.8%</div>
+            <div class="text-xs font-semibold text-slate-700 mt-1"><span class="num font-bold">6 / 32</span> total errors caught</div>
+          </div>
+          <div class="bg-red-50/60 border border-red-200 rounded-xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#C82829]">Silent Errors</div>
+            <div class="num text-2xl font-extrabold text-[#C82829] mt-1">81.2%</div>
+            <div class="text-xs font-semibold text-slate-700 mt-1"><span class="num font-bold">26 / 32</span> occur when A == B</div>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed pt-2 border-t border-slate-100">
+          <strong class="font-bold text-slate-900">Why Shadow Mode First:</strong> Because <span class="num font-bold text-[#C82829]">81.2%</span> of tagger errors happen silently when both prompts agree, disagreement routing is a high-precision QA queue (<span class="num font-bold">85.7%</span> precision), not a complete safety net. Run in shadow mode paired with a rolling <span class="num font-bold">100-review</span> monthly blind human audit before any production automation.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 8 (#appendix): COLLAPSIBLE TECHNICAL AUDIT APPENDIX           -->
+    <!-- ===================================================================== -->
+    <section id="appendix" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Section 08 &middot; Technical Verification</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+            Technical Audit Appendix
+          </h2>
+          <p class="text-sm font-medium text-slate-600 mt-1">
+            Collapsed by default to keep the PM narrative focused; expand for anti-leakage splits, <code class="num text-xs">DEVIATIONS.md</code>, and caveats.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="toggle-all-appendix"
+          class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 shadow-sm transition-colors"
+        >
+          Expand All
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Accordion 1 -->
+        <details class="appendix-item bg-white border border-slate-200 rounded-xl shadow-card overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors select-none">
+            <div class="flex items-center gap-3">
+              <span class="num text-xs font-bold text-[#25527A] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">01</span>
+              <span class="text-sm font-extrabold text-slate-900">Study Design &amp; Anti-Leakage Splits (seed = 42)</span>
+            </div>
+            <svg class="accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-5 pb-5 pt-2 border-t border-slate-100">
+            <div class="table-scroll overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 text-xs">
+                    <th class="py-2.5 px-3 font-extrabold">Split</th>
+                    <th class="py-2.5 px-3 font-extrabold text-right">n</th>
+                    <th class="py-2.5 px-3 font-extrabold">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                  <tr>
+                    <td class="py-2.5 px-3 num font-bold text-slate-900">discovery</td>
+                    <td class="py-2.5 px-3 num text-right font-bold">300</td>
+                    <td class="py-2.5 px-3">Blind LLM clustering (<code class="num text-xs">other</code> = 5.0%); revealed single-shot ID omission/duplication, prompting a 100% ID-coverage catch-up loop in Stage 3 across all 5,670 rows.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 num font-bold text-slate-900">dev</td>
+                    <td class="py-2.5 px-3 num text-right font-bold">30</td>
+                    <td class="py-2.5 px-3">Prompt engineering &amp; boundary check (only split inspected before locking Prompt A &amp; B).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 num font-bold text-slate-900">validation</td>
+                    <td class="py-2.5 px-3 num text-right font-bold">100</td>
+                    <td class="py-2.5 px-3">Strictly blind human labeling (text-free labels archived in <code class="num text-xs">results/validation_labels.csv</code>).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 num font-bold text-slate-900">analysis</td>
+                    <td class="py-2.5 px-3 num text-right font-bold">5,570</td>
+                    <td class="py-2.5 px-3">Leak-free 1–2★ complaint analysis split evaluated by locked DuckDB SQL (<code class="num text-xs">analysis.sql</code>).</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 num font-bold text-slate-900">comparison_4_5</td>
+                    <td class="py-2.5 px-3 num text-right font-bold">1,000</td>
+                    <td class="py-2.5 px-3">4–5★ baseline for review length (103 vs. 78 median chars), verified rate, and price coverage.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Accordion 2 -->
+        <details class="appendix-item bg-white border border-slate-200 rounded-xl shadow-card overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors select-none">
+            <div class="flex items-center gap-3">
+              <span class="num text-xs font-bold text-[#25527A] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">02</span>
+              <span class="text-sm font-extrabold text-slate-900">Methodology Adjustments (<code class="num text-xs">DEVIATIONS.md</code>)</span>
+            </div>
+            <svg class="accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+            <ul class="space-y-2 list-disc pl-5">
+              <li><strong class="font-bold text-slate-900">Unfilled <code class="num text-xs">[TBD]</code> thresholds in <code class="num text-xs">CRITERIA.md</code>:</strong> Left untouched since Stage 0; no binary pass/fail verdict issued and all Stage 5 shares remain exploratory.</li>
+              <li><strong class="font-bold text-slate-900">Unexecuted 30-review intra-rater check:</strong> Logged explicitly; prioritized alongside a 2nd blind human rater before production.</li>
+              <li><strong class="font-bold text-slate-900">Fail-closed <code class="num text-xs">results/validation_labels.csv</code>:</strong> Deterministically reconstructed text-free labels (100 rows) verified 100% cell-for-cell against <code class="num text-xs">stage4_confusion_matrix.csv</code>.</li>
+              <li><strong class="font-bold text-slate-900">3-way bootstrap table &amp; store Wilson CIs:</strong> Added <code class="num text-xs">results/stage5_adjusted_three_way.csv</code> (<span class="num">B=20,000</span>, <span class="num">seed=42</span>) and <code class="num text-xs">results/stage5_store_ci.csv</code> with explicit <span class="num">n &lt; 30</span> flags.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Accordion 3 -->
+        <details class="appendix-item bg-white border border-slate-200 rounded-xl shadow-card overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors select-none">
+            <div class="flex items-center gap-3">
+              <span class="num text-xs font-bold text-[#25527A] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">03</span>
+              <span class="text-sm font-extrabold text-slate-900">Honest Caveats &amp; Repository Map</span>
+            </div>
+            <svg class="accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-100 space-y-3">
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed list-disc pl-5">
+              <li><strong class="font-bold text-slate-900">Single human labeler:</strong> Human-vs-human &kappa; is unknown until a second blind rater labels the 100-review set.</li>
+              <li><strong class="font-bold text-slate-900">Reviews &ne; returns:</strong> Star ratings measure expressed dissatisfaction among reviewers, not overall return rates or revenue impact.</li>
+              <li><strong class="font-bold text-slate-900">85.7% price missingness:</strong> Only 799 of 5,570 analysis rows (14.3%) had non-null prices in <code class="num text-xs">meta_Amazon_Fashion.jsonl.gz</code>.</li>
+              <li><strong class="font-bold text-slate-900">ASCII language filter gap:</strong> The Stage 1 <code class="num text-xs">&gt;20% non-ASCII</code> heuristic let plain-ASCII non-English reviews slip through; production pipelines should use <code class="num text-xs">fasttext</code> / <code class="num text-xs">langid</code>.</li>
+              <li><strong class="font-bold text-slate-900">Privacy &amp; Repo:</strong> Raw review text under <code class="num text-xs">data/</code> is excluded via <code class="num text-xs">.gitignore</code> and never published. Repo: <code class="num text-xs">github.com/shishir-sing/fashion-review-audit</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer -->
+  <footer class="bg-[#0F2942] text-slate-300 border-t border-slate-800 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-semibold">
+      <div>
+        <div class="text-white font-extrabold text-sm">Amazon Fashion 1–2★ Review Audit — PM Decision Memo</div>
+        <div class="mt-1 text-slate-400">Shishir Singh &middot; December 2026 &middot; Zero verbatim review text published.</div>
+      </div>
+      <div class="num text-[11px] text-slate-300 flex flex-wrap gap-2">
+        <span class="px-2 py-1 rounded bg-white/10">MEMO.md</span>
+        <span class="px-2 py-1 rounded bg-white/10">DEVIATIONS.md</span>
+        <span class="px-2 py-1 rounded bg-white/10">CRITERIA.md</span>
+        <span class="px-2 py-1 rounded bg-white/10">analysis.sql</span>
+        <span class="px-2 py-1 rounded bg-white/10">results/validation_labels.csv</span>
+        <span class="px-2 py-1 rounded bg-white/10">results/stage5_adjusted_three_way.csv</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- COMPLETE VANILLA JS: PDP WIREFRAME, INLINE SVG CHARTS & CONTROLS        -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // Shared Tooltip Helper
+    // -------------------------------------------------------------------------
+    const tooltip = document.getElementById('chart-tooltip');
+
+    function attachTooltips(container) {
+      if (!container) return;
+      const items = container.querySelectorAll('[data-tip]');
+      items.forEach((el) => {
+        el.addEventListener('mouseenter', (e) => {
+          tooltip.innerHTML = el.getAttribute('data-tip');
+          tooltip.style.opacity = '1';
+          moveTooltip(e);
+        });
+        el.addEventListener('mousemove', moveTooltip);
+        el.addEventListener('mouseleave', () => {
+          tooltip.style.opacity = '0';
+        });
+      });
+    }
+
+    function moveTooltip(e) {
+      const pad = 14;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. Interactive Before vs. After PDP Wireframe (Placeholder Values)
+    // -------------------------------------------------------------------------
+    function initPdpMockup() {
+      const SPECS = [
+        { size: 'S',  chestIn: '34.5', waistIn: '27.0', hipIn: '37.5', lenIn: '44.0', chestCm: '87.6',  waistCm: '68.6', hipCm: '95.3',  lenCm: '111.8' },
+        { size: 'M',  chestIn: '36.5', waistIn: '29.0', hipIn: '39.5', lenIn: '44.5', chestCm: '92.7',  waistCm: '73.7', hipCm: '100.3', lenCm: '113.0' },
+        { size: 'L',  chestIn: '39.0', waistIn: '31.5', hipIn: '42.0', lenIn: '45.0', chestCm: '99.1',  waistCm: '80.0', hipCm: '106.7', lenCm: '114.3' },
+        { size: 'XL', chestIn: '42.0', waistIn: '34.5', hipIn: '45.0', lenIn: '45.5', chestCm: '106.7', waistCm: '87.6', hipCm: '114.3', lenCm: '115.6' },
+      ];
+
+      const PHOTOS = {
+        daylight: {
+          caption: 'Daylight Color: True muted slate-blue in natural window light (no studio saturation boost).',
+          fill: '#DBEAFE',
+        },
+        weave: {
+          caption: 'Fabric Weave: Matte 95% cotton / 5% spandex woven texture, medium-light weight, non-sheer.',
+          fill: '#FEF3C7',
+        },
+        drape: {
+          caption: 'Real-Body Drape (Size M, placeholder): Hits mid-calf; snug at ribcage if between sizes.',
+          fill: '#D1FAE5',
+        },
+      };
+
+      let activeSize = 'M';
+      let activeUnit = 'in';
+
+      const beforeView = document.getElementById('pdp-before-view');
+      const afterView = document.getElementById('pdp-after-view');
+      const stateBadge = document.getElementById('pdp-state-badge');
+      const modeBtns = document.querySelectorAll('.pdp-mode-btn');
+      const sizeBtns = document.querySelectorAll('.pdp-size-btn');
+      const unitBtns = document.querySelectorAll('.pdp-unit-btn');
+      const photoBtns = document.querySelectorAll('.pdp-photo-btn');
+      const photoCaption = document.getElementById('pdp-photo-caption');
+      const dressFill = document.getElementById('pdp-dress-fill');
+      const tbody = document.getElementById('pdp-size-tbody');
+      const summaryPill = document.getElementById('pdp-size-summary');
+
+      function renderSizeTable() {
+        const u = activeUnit;
+        const activeRow = SPECS.find((r) => r.size === activeSize) || SPECS[1];
+
+        summaryPill.innerHTML =
+          `Active Size ${activeRow.size} (placeholder): Chest ${u === 'in' ? activeRow.chestIn : activeRow.chestCm} ${u} &bull; ` +
+          `Waist ${u === 'in' ? activeRow.waistIn : activeRow.waistCm} ${u} &bull; ` +
+          `Hip ${u === 'in' ? activeRow.hipIn : activeRow.hipCm} ${u} &bull; ` +
+          `Length ${u === 'in' ? activeRow.lenIn : activeRow.lenCm} ${u}`;
+
+        tbody.innerHTML = SPECS.map((row) => {
+          const isSel = row.size === activeSize;
+          const cls = isSel
+            ? 'bg-sky-50 font-bold text-[#0F2942]'
+            : 'bg-white text-slate-600 font-medium hover:bg-slate-50';
+          return `
+            <tr class="${cls} transition-colors">
+              <td class="py-2 px-2.5 font-extrabold">${row.size}${isSel ? ' &larr;' : ''}</td>
+              <td class="py-2 px-2.5">${u === 'in' ? row.chestIn : row.chestCm} ${u}</td>
+              <td class="py-2 px-2.5">${u === 'in' ? row.waistIn : row.waistCm} ${u}</td>
+              <td class="py-2 px-2.5">${u === 'in' ? row.hipIn : row.hipCm} ${u}</td>
+              <td class="py-2 px-2.5">${u === 'in' ? row.lenIn : row.lenCm} ${u}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isBefore = btn.dataset.pdp === 'before';
+          modeBtns.forEach((b) => {
+            b.classList.remove('bg-[#0F2942]', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('bg-[#0F2942]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700');
+
+          beforeView.classList.toggle('hidden', !isBefore);
+          afterView.classList.toggle('hidden', isBefore);
+          if (isBefore) {
+            stateBadge.textContent = 'Before: Current PDP (3 Gaps Highlighted)';
+            stateBadge.className = 'num text-[11px] font-bold px-2.5 py-0.5 rounded bg-red-50 text-[#C82829] border border-red-200';
+          } else {
+            stateBadge.textContent = 'After: Q1 Proposed PDP (Illustrative)';
+            stateBadge.className = 'num text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-50 text-[#2E8555] border border-emerald-200';
+          }
+        });
+      });
+
+      sizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSize = btn.dataset.size;
+          sizeBtns.forEach((b) => {
+            b.classList.remove('border-2', 'border-[#25527A]', 'bg-[#25527A]', 'text-white');
+            b.classList.add('border', 'border-slate-300', 'bg-white', 'text-slate-700');
+          });
+          btn.classList.remove('border', 'border-slate-300', 'bg-white', 'text-slate-700');
+          btn.classList.add('border-2', 'border-[#25527A]', 'bg-[#25527A]', 'text-white');
+          renderSizeTable();
+        });
+      });
+
+      unitBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeUnit = btn.dataset.unit;
+          unitBtns.forEach((b) => {
+            b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          renderSizeTable();
+        });
+      });
+
+      photoBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.photo;
+          photoBtns.forEach((b) => {
+            b.classList.remove('border-2', 'border-[#25527A]');
+            b.classList.add('border', 'border-slate-200');
+          });
+          btn.classList.remove('border', 'border-slate-200');
+          btn.classList.add('border-2', 'border-[#25527A]');
+          if (PHOTOS[key]) {
+            photoCaption.textContent = PHOTOS[key].caption;
+            if (dressFill) dressFill.setAttribute('fill', PHOTOS[key].fill);
+          }
+        });
+      });
+
+      renderSizeTable();
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. Chart 1: Overall Complaint Breakdown + 3-Way Sensitivity Table
+    // -------------------------------------------------------------------------
+    const BREAKDOWN_DATA = [
+      {
+        code: 'quality_durability',
+        label: 'Quality & Durability',
+        color: '#25527A',
+        raw: 40.6, n: 2259, rawLo: 39.3, rawHi: 41.9, promptB: 41.6,
+        asAdj: 32.3, asLo: 25.1, asHi: 39.8,
+        phAdj: 40.1, phLo: 33.9, phHi: 46.6,
+        note: '',
+      },
+      {
+        code: 'fit_sizing',
+        label: 'Fit & Sizing',
+        color: '#2E8555',
+        raw: 35.2, n: 1959, rawLo: 33.9, rawHi: 36.4, promptB: 32.7,
+        asAdj: 28.4, asLo: 22.0, asHi: 34.7,
+        phAdj: 28.4, phLo: 21.9, phHi: 34.6,
+        note: '',
+      },
+      {
+        code: 'not_as_described',
+        label: 'Not as Described',
+        color: '#D97706',
+        raw: 12.5, n: 696, rawLo: 11.6, rawHi: 13.4, promptB: 14.2,
+        asAdj: 22.6, asLo: 15.9, asHi: 29.4,
+        phAdj: 22.6, phLo: 16.0, phHi: 29.4,
+        note: 'likely understated by raw counts',
+      },
+      {
+        code: 'delivery_packaging',
+        label: 'Delivery & Packaging',
+        color: '#64748B',
+        raw: 6.8, n: 378, rawLo: 6.2, rawHi: 7.5, promptB: 7.3,
+        asAdj: 2.3, asLo: 0.0, asHi: 5.4,
+        phAdj: 2.3, phLo: 0.0, phHi: 5.4,
+        note: 'thin evidence (6 predictions)',
+      },
+      {
+        code: 'other',
+        label: 'Other / Vague',
+        color: '#94A3B8',
+        raw: 3.5, n: 194, rawLo: 3.0, rawHi: 4.0, promptB: 2.8,
+        asAdj: 8.7, asLo: 3.6, asHi: 14.8,
+        phAdj: 4.4, phLo: 0.8, phHi: 9.2,
+        note: 'thin evidence (3 predictions)',
+      },
+      {
+        code: 'price_value',
+        label: 'Price / Value Only',
+        color: '#C82829',
+        raw: 1.5, n: 84, rawLo: 1.2, rawHi: 1.9, promptB: 1.4,
+        asAdj: 5.8, asLo: 2.4, asHi: 9.8,
+        phAdj: 2.4, phLo: 1.5, phHi: 4.3,
+        note: 'thin evidence (0 predictions); diagonal fallback = 1',
+      },
+    ];
+
+    function renderBreakdownChart(mode) {
+      const container = document.getElementById('breakdown-svg');
+      const subtitle = document.getElementById('breakdown-subtitle');
+      const W = 820;
+      const padL = 175, padR = 140, padT = 18, padB = 38;
+      const maxX = 50;
+      const plotW = W - padL - padR;
+      const x = (v) => padL + (v / maxX) * plotW;
+
+      const subtitles = {
+        raw: 'Prompt A primary horizontal bars with 95% Wilson CI whiskers and Prompt B audit diamonds (n = 5,570)',
+        as_labeled: 'As-Labeled misclassification-adjusted point estimates with 95% bootstrap ranges (B = 20,000)',
+        post_hoc: 'Post-hoc adjudicated (single adjudicator) sensitivity estimates with 95% bootstrap ranges',
+        compare: 'Side-by-side comparison: Raw Prompt A vs. As-Labeled Adjusted vs. Post-Hoc Adjudicated',
+      };
+      subtitle.textContent = subtitles[mode] || subtitles.raw;
+
+      const rowH = mode === 'compare' ? 56 : 46;
+      const H = padT + BREAKDOWN_DATA.length * rowH + padB;
+
+      let grid = '';
+      for (let t = 0; t <= 50; t += 10) {
+        const gx = x(t);
+        grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        grid += `<text x="${gx}" y="${H - padB + 18}" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">${t}%</text>`;
+      }
+
+      let body = '';
+      if (mode === 'compare') {
+        BREAKDOWN_DATA.forEach((d, idx) => {
+          const cy = padT + idx * rowH + rowH / 2;
+          const bh = 11;
+          body += `<text x="${padL - 12}" y="${cy + 4}" text-anchor="end" fill="#0F172A" font-size="12" font-weight="700">${d.label}</text>`;
+
+          const bars = [
+            { name: 'Raw Prompt A', val: d.raw, fill: '#25527A', yOff: -15, extra: `n=${d.n.toLocaleString()}` },
+            { name: 'As-Labeled Adj.', val: d.asAdj, fill: '#2E8555', yOff: -2, extra: `95% [${d.asLo}%, ${d.asHi}%]` },
+            { name: 'Post-Hoc Adj.', val: d.phAdj, fill: '#D97706', yOff: 11, extra: `95% [${d.phLo}%, ${d.phHi}%]` },
+          ];
+          bars.forEach((b) => {
+            const bw = Math.max(2, x(b.val) - padL);
+            const tip = `<strong>${d.label}</strong><br/>${b.name}: <span class="num">${b.val.toFixed(1)}%</span> (${b.extra})`;
+            body += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${padL}" y="${cy + b.yOff}" width="${bw}" height="${bh}" rx="2" fill="${b.fill}" />`;
+            body += `<text x="${padL + bw + 6}" y="${cy + b.yOff + 9}" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">${b.val.toFixed(1)}%</text>`;
+          });
+        });
+
+        body += `
+          <g transform="translate(${padL}, ${H - 12})">
+            <rect x="0" y="-8" width="10" height="8" rx="1.5" fill="#25527A"/><text x="14" y="-1" fill="#334155" font-size="10" font-weight="700">Raw Prompt A</text>
+            <rect x="108" y="-8" width="10" height="8" rx="1.5" fill="#2E8555"/><text x="122" y="-1" fill="#334155" font-size="10" font-weight="700">As-Labeled Adj.</text>
+            <rect x="234" y="-8" width="10" height="8" rx="1.5" fill="#D97706"/><text x="248" y="-1" fill="#334155" font-size="10" font-weight="700">Post-Hoc Adjudicated</text>
+          </g>
+        `;
+      } else {
+        BREAKDOWN_DATA.forEach((d, idx) => {
+          const cy = padT + idx * rowH + rowH / 2;
+          const val = mode === 'raw' ? d.raw : mode === 'as_labeled' ? d.asAdj : d.phAdj;
+          const lo = mode === 'raw' ? d.rawLo : mode === 'as_labeled' ? d.asLo : d.phLo;
+          const hi = mode === 'raw' ? d.rawHi : mode === 'as_labeled' ? d.asHi : d.phHi;
+          const bw = Math.max(2, x(val) - padL);
+          const bh = 24;
+
+          const tip =
+            mode === 'raw'
+              ? `<strong>${d.label}</strong><br/>Prompt A: <span class="num">${d.raw.toFixed(1)}%</span> (n=${d.n.toLocaleString()})<br/>95% Wilson CI: <span class="num">[${d.rawLo}%, ${d.rawHi}%]</span><br/>Prompt B Audit: <span class="num">${d.promptB.toFixed(1)}%</span>`
+              : `<strong>${d.label}</strong><br/>Estimate: <span class="num">${val.toFixed(1)}%</span><br/>95% Bootstrap Range: <span class="num">[${lo.toFixed(1)}%, ${hi.toFixed(1)}%]</span>${d.note ? '<br/>Note: ' + d.note : ''}`;
+
+          body += `<text x="${padL - 12}" y="${cy + 4}" text-anchor="end" fill="#0F172A" font-size="12" font-weight="700">${d.label}</text>`;
+          body += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${padL}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="3" fill="${d.color}" />`;
+
+          const xLo = x(lo), xHi = x(hi);
+          body += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="#0F172A" stroke-width="2" />`;
+          body += `<line x1="${xLo}" y1="${cy - 5}" x2="${xLo}" y2="${cy + 5}" stroke="#0F172A" stroke-width="2" />`;
+          body += `<line x1="${xHi}" y1="${cy - 5}" x2="${xHi}" y2="${cy + 5}" stroke="#0F172A" stroke-width="2" />`;
+
+          if (mode === 'raw') {
+            const px = x(d.promptB);
+            body += `<polygon class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" points="${px},${cy - 6} ${px + 6},${cy} ${px},${cy + 6} ${px - 6},${cy}" fill="#0F172A" stroke="#FFFFFF" stroke-width="1" />`;
+          }
+
+          const rightEdge = Math.max(padL + bw, xHi, mode === 'raw' ? x(d.promptB) : 0);
+          const lblText = mode === 'raw' ? `${val.toFixed(1)}% (n=${d.n.toLocaleString()})` : `${val.toFixed(1)}% [${lo.toFixed(1)}–${hi.toFixed(1)}%]`;
+          body += `<text x="${rightEdge + 10}" y="${cy + 4}" fill="#0F172A" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">${lblText}</text>`;
+        });
+
+        if (mode === 'raw') {
+          body += `
+            <g transform="translate(${W - 140}, ${H - 12})">
+              <polygon points="0,-6 5,-1 0,4 -5,-1" fill="#0F172A"/>
+              <text x="10" y="2" fill="#334155" font-size="10" font-weight="700">Prompt B (audit)</text>
+            </g>
+          `;
+        }
+      }
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[600px] h-auto" role="img" aria-label="Complaint breakdown chart">${grid}${body}</svg>`;
+      attachTooltips(container);
+    }
+
+    function renderThreeWayTable() {
+      const tbody = document.getElementById('three-way-tbody');
+      tbody.innerHTML = BREAKDOWN_DATA.map((d) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-2.5 px-3 font-bold text-slate-900">
+            <span class="inline-block w-2.5 h-2.5 rounded-sm mr-2 align-middle" style="background:${d.color}"></span>
+            <code class="num text-xs">${d.code}</code>
+          </td>
+          <td class="py-2.5 px-3 num text-right font-bold text-slate-900">${d.raw.toFixed(1)}%</td>
+          <td class="py-2.5 px-3 num text-right font-semibold text-slate-800">${d.asAdj.toFixed(1)}% <span class="text-slate-500">[${d.asLo.toFixed(1)}%, ${d.asHi.toFixed(1)}%]</span></td>
+          <td class="py-2.5 px-3 num text-right font-semibold text-slate-800">${d.phAdj.toFixed(1)}% <span class="text-slate-500">[${d.phLo.toFixed(1)}%, ${d.phHi.toFixed(1)}%]</span></td>
+          <td class="py-2.5 px-3 text-xs font-semibold ${d.code === 'not_as_described' ? 'text-[#D97706]' : 'text-slate-500'}">${d.note || '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Chart 2: Complaint Mix Over Time (2014–2023)
+    // -------------------------------------------------------------------------
+    const TRENDS_YEARS = [
+      { yr: '2014', n: 108, q: 39.8, f: 27.8, nd: 13.0, d: 6.5 },
+      { yr: '2015', n: 237, q: 43.5, f: 35.0, nd: 8.9,  d: 5.5 },
+      { yr: '2016', n: 565, q: 37.7, f: 39.1, nd: 12.0, d: 5.7 },
+      { yr: '2017', n: 771, q: 37.0, f: 39.6, nd: 12.1, d: 6.4 },
+      { yr: '2018', n: 795, q: 42.8, f: 34.0, nd: 11.6, d: 6.9 },
+      { yr: '2019', n: 902, q: 42.5, f: 31.4, nd: 13.3, d: 7.5 },
+      { yr: '2020', n: 720, q: 42.5, f: 33.9, nd: 12.5, d: 7.6 },
+      { yr: '2021', n: 817, q: 38.4, f: 38.8, nd: 12.5, d: 5.3 },
+      { yr: '2022', n: 515, q: 41.7, f: 32.0, nd: 13.8, d: 8.7 },
+      { yr: '2023', n: 91,  q: 41.8, f: 34.1, nd: 11.0, d: 8.8 },
+    ];
+
+    const TREND_SERIES = [
+      { key: 'q',  name: 'Quality & Durability', color: '#25527A' },
+      { key: 'f',  name: 'Fit & Sizing',         color: '#2E8555' },
+      { key: 'nd', name: 'Not as Described',     color: '#D97706' },
+      { key: 'd',  name: 'Delivery & Packaging', color: '#64748B' },
+    ];
+
+    function renderTrendsChart(view) {
+      const container = document.getElementById('trends-svg');
+      const W = 820, H = 290;
+      const padL = 46, padR = 20, padT = 18, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxY = 50;
+      const y = (v) => padT + plotH - (v / maxY) * plotH;
+
+      let grid = '';
+      for (let t = 0; t <= 50; t += 10) {
+        const gy = y(t);
+        grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        grid += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">${t}%</text>`;
+      }
+
+      const step = plotW / TRENDS_YEARS.length;
+      let content = '';
+
+      TRENDS_YEARS.forEach((row, i) => {
+        const cx = padL + i * step + step / 2;
+        content += `<text x="${cx}" y="${H - padB + 16}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700">${row.yr}</text>`;
+        content += `<text x="${cx}" y="${H - padB + 31}" text-anchor="middle" fill="#64748B" font-size="10" font-family="JetBrains Mono, monospace">(n=${row.n})</text>`;
+
+        if (view === 'bar') {
+          const bw = 11;
+          const groupW = TREND_SERIES.length * (bw + 2);
+          const startX = cx - groupW / 2;
+          TREND_SERIES.forEach((s, si) => {
+            const val = row[s.key];
+            const bx = startX + si * (bw + 2);
+            const by = y(val);
+            const bh = y(0) - by;
+            const tip = `<strong>${row.yr} (n=${row.n})</strong><br/>${s.name}: <span class="num">${val.toFixed(1)}%</span>`;
+            content += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="${s.color}" />`;
+          });
+        }
+      });
+
+      if (view === 'line') {
+        TREND_SERIES.forEach((s) => {
+          const pts = TRENDS_YEARS.map((row, i) => `${padL + i * step + step / 2},${y(row[s.key])}`).join(' ');
+          content += `<polyline fill="none" stroke="${s.color}" stroke-width="2.75" points="${pts}" />`;
+          TRENDS_YEARS.forEach((row, i) => {
+            const cx = padL + i * step + step / 2;
+            const cy = y(row[s.key]);
+            const tip = `<strong>${row.yr} (n=${row.n})</strong><br/>${s.name}: <span class="num">${row[s.key].toFixed(1)}%</span>`;
+            content += `<circle class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" cx="${cx}" cy="${cy}" r="4.5" fill="${s.color}" stroke="#FFFFFF" stroke-width="1.5" />`;
+          });
+        });
+      }
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[640px] h-auto" role="img" aria-label="Complaint mix over time">${grid}${content}</svg>`;
+      attachTooltips(container);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Chart 3A & 3B: Price Quartiles & Store-Level Fit Share
+    // -------------------------------------------------------------------------
+    function renderPriceChart() {
+      const data = [
+        { q: 'Q1', range: '$0–11', n: 200, val: 28.0, lo: 22.2, hi: 34.6 },
+        { q: 'Q2', range: '$11–17', n: 200, val: 23.0, lo: 17.7, hi: 29.3 },
+        { q: 'Q3', range: '$17–25', n: 200, val: 31.0, lo: 25.0, hi: 37.7 },
+        { q: 'Q4', range: '$25–989', n: 199, val: 36.2, lo: 29.8, hi: 43.1 },
+      ];
+      const W = 440, H = 265;
+      const padL = 44, padR = 16, padT = 22, padB = 52;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const y = (v) => padT + plotH - (v / 50) * plotH;
+
+      let svg = '';
+      for (let t = 0; t <= 50; t += 10) {
+        const gy = y(t);
+        svg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#475569" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">${t}%</text>`;
+      }
+
+      const step = plotW / data.length;
+      const bw = 46;
+      data.forEach((d, i) => {
+        const cx = padL + i * step + step / 2;
+        const by = y(d.val), bh = y(0) - by;
+        const yLo = y(d.lo), yHi = y(d.hi);
+        const tip = `<strong>${d.q} (${d.range}, n=${d.n})</strong><br/>Fit &amp; Sizing: <span class="num">${d.val.toFixed(1)}%</span><br/>95% Wilson CI: <span class="num">[${d.lo}%, ${d.hi}%]</span>`;
+
+        svg += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="#2E8555" />`;
+        svg += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="#0F172A" stroke-width="2" />`;
+        svg += `<line x1="${cx - 6}" y1="${yHi}" x2="${cx + 6}" y2="${yHi}" stroke="#0F172A" stroke-width="2" />`;
+        svg += `<line x1="${cx - 6}" y1="${yLo}" x2="${cx + 6}" y2="${yLo}" stroke="#0F172A" stroke-width="2" />`;
+        svg += `<text x="${cx}" y="${yHi - 7}" text-anchor="middle" fill="#0F172A" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">${d.val.toFixed(1)}%</text>`;
+        svg += `<text x="${cx}" y="${H - padB + 16}" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="700">${d.q}</text>`;
+        svg += `<text x="${cx}" y="${H - padB + 30}" text-anchor="middle" fill="#475569" font-size="10" font-family="JetBrains Mono, monospace">${d.range}</text>`;
+        svg += `<text x="${cx}" y="${H - padB + 43}" text-anchor="middle" fill="#64748B" font-size="10" font-family="JetBrains Mono, monospace">(n=${d.n})</text>`;
+      });
+
+      const container = document.getElementById('price-svg');
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Price quartiles fit share">${svg}</svg>`;
+      attachTooltips(container);
+    }
+
+    function renderStoreChart() {
+      const stores = [
+        { name: 'GRACE KARIN', val: 77.3, k: 17, n: 22, lo: 56.6, hi: 89.9, small: true },
+        { name: 'SweatyRocks', val: 63.6, k: 14, n: 22, lo: 43.0, hi: 80.3, small: true },
+        { name: 'SheIn',       val: 50.0, k: 13, n: 26, lo: 32.1, hi: 67.9, small: true },
+        { name: 'NELEUS',      val: 48.4, k: 15, n: 31, lo: 32.0, hi: 65.2, small: false },
+        { name: 'Romwe',       val: 48.1, k: 13, n: 27, lo: 30.7, hi: 66.0, small: true },
+        { name: 'Floerns',     val: 47.8, k: 11, n: 23, lo: 29.2, hi: 67.0, small: true },
+        { name: 'Verdusa',     val: 38.5, k: 10, n: 26, lo: 22.4, hi: 57.5, small: true },
+      ];
+      const W = 460, H = 265;
+      const padL = 96, padR = 92, padT = 16, padB = 34;
+      const plotW = W - padL - padR;
+      const x = (v) => padL + (v / 100) * plotW;
+
+      let svg = '';
+      for (let t = 0; t <= 100; t += 20) {
+        const gx = x(t);
+        svg += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        svg += `<text x="${gx}" y="${H - padB + 16}" text-anchor="middle" fill="#475569" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">${t}%</text>`;
+      }
+
+      const rowH = (H - padT - padB) / stores.length;
+      stores.forEach((s, i) => {
+        const cy = padT + i * rowH + rowH / 2;
+        const bw = x(s.val) - padL;
+        const bh = 18;
+        const xLo = x(s.lo), xHi = x(s.hi);
+        const tip = `<strong>${s.name}</strong><br/>Fit &amp; Sizing: <span class="num">${s.val.toFixed(1)}%</span> (${s.k}/${s.n})<br/>95% Wilson CI: <span class="num">[${s.lo}%, ${s.hi}%]</span>${s.small ? '<br/>Flag: Small sample (n &lt; 30)' : ''}`;
+
+        svg += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" fill="#0F172A" font-size="11" font-weight="700">${s.name}</text>`;
+        svg += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${padL}" y="${cy - bh / 2}" width="${bw}" height="${bh}" rx="2.5" fill="#2E8555" />`;
+        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="#0F172A" stroke-width="1.75" />`;
+        svg += `<line x1="${xLo}" y1="${cy - 4}" x2="${xLo}" y2="${cy + 4}" stroke="#0F172A" stroke-width="1.75" />`;
+        svg += `<line x1="${xHi}" y1="${cy - 4}" x2="${xHi}" y2="${cy + 4}" stroke="#0F172A" stroke-width="1.75" />`;
+
+        const lblX = xHi + 6;
+        svg += `<text x="${lblX}" y="${cy + 4}" fill="#0F172A" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">${s.val.toFixed(1)}%${s.small ? '*' : ''}</text>`;
+      });
+
+      const avgX = x(35.2);
+      svg += `<line x1="${avgX}" y1="${padT}" x2="${avgX}" y2="${H - padB}" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4,3" />`;
+      svg += `<text x="${avgX + 4}" y="${H - padB - 4}" fill="#0F172A" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">Avg 35.2%</text>`;
+      svg += `<text x="${W - 4}" y="${H - 4}" text-anchor="end" fill="#B45309" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">*n &lt; 30 flag</text>`;
+
+      const container = document.getElementById('store-svg');
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Store-level fit share">${svg}</svg>`;
+      attachTooltips(container);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. Chart 4A & 4B: Self-Consistency Trap & Prediction Bias
+    // -------------------------------------------------------------------------
+    let showPostHocRef = false;
+
+    function renderSelfConsistencyChart() {
+      const bars = [
+        { lbl1: 'Prompt A vs B', lbl2: '(self-consistency)', val: 93.0, color: '#94A3B8', detail: 'κ = 0.896 (93/100)' },
+        { lbl1: 'Prompt A vs Human', lbl2: '(all n=100)', val: 68.0, color: '#25527A', detail: 'κ = 0.555, CI [58.3%, 76.3%]' },
+        { lbl1: 'Prompt A vs Human', lbl2: '(A == B, n=93)', val: 72.0, color: '#2E8555', detail: '67/93 agreed rows' },
+        { lbl1: 'Prompt A vs Human', lbl2: '(A != B, n=7)', val: 14.3, color: '#C82829', detail: '1/7 disputed rows (Fisher p = 0.0041)' },
+      ];
+      const W = 450, H = 260;
+      const padL = 44, padR = 16, padT = 22, padB = 46;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const y = (v) => padT + plotH - (v / 100) * plotH;
+
+      let svg = '';
+      for (let t = 0; t <= 100; t += 20) {
+        const gy = y(t);
+        svg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        svg += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#475569" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600">${t}%</text>`;
+      }
+
+      const step = plotW / bars.length;
+      const bw = 48;
+      bars.forEach((b, i) => {
+        const cx = padL + i * step + step / 2;
+        const by = y(b.val), bh = y(0) - by;
+        const tip = `<strong>${b.lbl1} ${b.lbl2}</strong><br/>Rate: <span class="num">${b.val.toFixed(1)}%</span><br/>${b.detail}`;
+
+        svg += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${b.color}" />`;
+        svg += `<text x="${cx}" y="${by - 6}" text-anchor="middle" fill="#0F172A" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">${b.val.toFixed(1)}%</text>`;
+        svg += `<text x="${cx}" y="${H - padB + 15}" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700">${b.lbl1}</text>`;
+        svg += `<text x="${cx}" y="${H - padB + 28}" text-anchor="middle" fill="#64748B" font-size="9" font-family="JetBrains Mono, monospace">${b.lbl2}</text>`;
+      });
+
+      if (showPostHocRef) {
+        const ry = y(77);
+        svg += `<line x1="${padL}" y1="${ry}" x2="${W - padR}" y2="${ry}" stroke="#D97706" stroke-width="2" stroke-dasharray="5,4" />`;
+        svg += `<rect x="${W - padR - 186}" y="${ry - 18}" width="184" height="16" rx="3" fill="#FEF3C7" stroke="#F59E0B" />`;
+        svg += `<text x="${W - padR - 94}" y="${ry - 7}" text-anchor="middle" fill="#92400E" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">Post-Hoc Ref: ~77% (23–32% err)</text>`;
+      }
+
+      const container = document.getElementById('self-consistency-svg');
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Self-consistency trap chart">${svg}</svg>`;
+      attachTooltips(container);
+    }
+
+    function renderBiasChart() {
+      const rows = [
+        { label: 'Quality & Durability', pred: 47, hum: 36, delta: '+11' },
+        { label: 'Fit & Sizing',         pred: 30, hum: 25, delta: '+5'  },
+        { label: 'Not as Described',     pred: 14, hum: 23, delta: '-9'  },
+        { label: 'Delivery & Packaging', pred: 6,  hum: 2,  delta: '+4'  },
+        { label: 'Other / Vague',        pred: 3,  hum: 9,  delta: '-6'  },
+        { label: 'Price / Value Only',   pred: 0,  hum: 5,  delta: '-5'  },
+      ];
+      const W = 450, H = 240;
+      const padL = 132, padR = 46, padT = 10, padB = 28;
+      const plotW = W - padL - padR;
+      const x = (v) => padL + (v / 55) * plotW;
+
+      let svg = '';
+      for (let t = 0; t <= 50; t += 10) {
+        const gx = x(t);
+        svg += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#E2E8F0" stroke-dasharray="${t === 0 ? '' : '3,3'}" />`;
+        svg += `<text x="${gx}" y="${H - padB + 16}" text-anchor="middle" fill="#475569" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">${t}</text>`;
+      }
+
+      const rowH = (H - padT - padB) / rows.length;
+      rows.forEach((r, i) => {
+        const cy = padT + i * rowH + rowH / 2;
+        const bh = 11;
+        const tip = `<strong>${r.label}</strong><br/>Prompt A Predicted: <span class="num">${r.pred}</span><br/>Blind Human: <span class="num">${r.hum}</span><br/>Bias Delta: <span class="num">${r.delta}</span>`;
+
+        svg += `<text x="${padL - 8}" y="${cy + 4}" text-anchor="end" fill="#0F172A" font-size="11" font-weight="700">${r.label}</text>`;
+        svg += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${padL}" y="${cy - bh - 1}" width="${Math.max(1, x(r.pred) - padL)}" height="${bh}" rx="2" fill="#25527A" />`;
+        svg += `<rect class="svg-interactive" data-tip="${tip.replace(/"/g, '&quot;')}" x="${padL}" y="${cy + 1}" width="${Math.max(1, x(r.hum) - padL)}" height="${bh}" rx="2" fill="#64748B" />`;
+
+        const maxEnd = Math.max(x(r.pred), x(r.hum));
+        const dColor = r.delta === '+4' ? '#475569' : '#C82829';
+        svg += `<text x="${maxEnd + 8}" y="${cy + 4}" fill="${dColor}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">${r.delta}</text>`;
+      });
+
+      const container = document.getElementById('bias-svg');
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Prediction bias chart">${svg}</svg>`;
+      attachTooltips(container);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Controls, Accordions & Scroll-Spy
+    // -------------------------------------------------------------------------
+    function initControls() {
+      const bdBtns = document.querySelectorAll('.bd-btn');
+      bdBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bdBtns.forEach((b) => {
+            b.classList.remove('bg-[#0F2942]', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('bg-[#0F2942]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700');
+          renderBreakdownChart(btn.dataset.mode);
+        });
+      });
+
+      const trendBtns = document.querySelectorAll('.trend-btn');
+      trendBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trendBtns.forEach((b) => {
+            b.classList.remove('bg-[#0F2942]', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-700');
+          });
+          btn.classList.add('bg-[#0F2942]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-700');
+          renderTrendsChart(btn.dataset.view);
+        });
+      });
+
+      const phBtn = document.getElementById('posthoc-toggle-btn');
+      phBtn.addEventListener('click', () => {
+        showPostHocRef = !showPostHocRef;
+        phBtn.setAttribute('aria-pressed', String(showPostHocRef));
+        if (showPostHocRef) {
+          phBtn.textContent = 'Hide Post-Hoc Reference (~77%)';
+          phBtn.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-900');
+          phBtn.classList.remove('bg-slate-50', 'border-slate-300', 'text-slate-700');
+        } else {
+          phBtn.textContent = 'Overlay Post-Hoc Reference (~77%)';
+          phBtn.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-900');
+          phBtn.classList.add('bg-slate-50', 'border-slate-300', 'text-slate-700');
+        }
+        renderSelfConsistencyChart();
+      });
+
+      const toggleAllBtn = document.getElementById('toggle-all-appendix');
+      const appendixItems = document.querySelectorAll('.appendix-item');
+      let allExpanded = false;
+      toggleAllBtn.addEventListener('click', () => {
+        allExpanded = !allExpanded;
+        appendixItems.forEach((el) => { el.open = allExpanded; });
+        toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+      });
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = Array.from(navLinks)
+        .map((l) => document.querySelector(l.getAttribute('href')))
+        .filter(Boolean);
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const scrollPos = window.scrollY + 110;
+          let currentId = sections[0]?.id;
+          sections.forEach((sec) => {
+            if (sec.offsetTop <= scrollPos) currentId = sec.id;
+          });
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+          });
+        },
+        { passive: true }
+      );
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try { initPdpMockup(); } catch (e) { console.error('PDP init error:', e); }
+      try { renderBreakdownChart('raw'); } catch (e) { console.error('Breakdown chart error:', e); }
+      try { renderThreeWayTable(); } catch (e) { console.error('Table error:', e); }
+      try { renderTrendsChart('bar'); } catch (e) { console.error('Trends chart error:', e); }
+      try { renderPriceChart(); } catch (e) { console.error('Price chart error:', e); }
+      try { renderStoreChart(); } catch (e) { console.error('Store chart error:', e); }
+      try { renderSelfConsistencyChart(); } catch (e) { console.error('Self-consistency chart error:', e); }
+      try { renderBiasChart(); } catch (e) { console.error('Bias chart error:', e); }
+      try { initControls(); } catch (e) { console.error('Controls error:', e); }
+    });
+  </script>
+</body>
+</html>
